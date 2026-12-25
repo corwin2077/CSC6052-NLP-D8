@@ -1,0 +1,2591 @@
+{
+ "source": {
+  "repo": "https://github.com/foggpoy/LexRubric",
+  "commit": "a65cdbe",
+  "file": "data/falvzixun.json",
+  "license": "CC BY-NC 4.0",
+  "sha256": "2bd326e165400eeb389e405520380a1273cf6bbdbe8eac4e3ab66665831b2439"
+ },
+ "params": {
+  "MAX_LEN": 1200,
+  "MIN_LEN": 30,
+  "NEAR_DUP": 0.15,
+  "SEED": 20261212,
+  "CLUSTER": [
+   8,
+   5,
+   12
+  ],
+  "HOLDOUT_QUOTA": {
+   "劳动": 5,
+   "房产": 4,
+   "债权债务": 4,
+   "婚姻家庭继承": 3,
+   "消费": 1,
+   "侵权": 3
+  },
+  "HOLDOUT_MANUAL_EXCLUDE": {
+   "26199": "administrative law (land expropriation); topic keywords misfired",
+   "21371": "administrative law (agency inaction)",
+   "43408": "medical-trial death and an administrative complaint against a named physician",
+   "43503": "asker is an arbitrator drafting an award, not a consultation",
+   "9147": "many real personal names and addresses"
+  },
+  "H2_SIZE": 40
+ },
+ "layers": [
+  {
+   "layer": "T1 consultation subset",
+   "kept": 473,
+   "removed": 0
+  },
+  {
+   "layer": "T2 minus phase-1 candidates",
+   "kept": 441,
+   "removed": 32
+  },
+  {
+   "layer": "T3 minus case clusters of candidates",
+   "kept": 406,
+   "removed": 35
+  },
+  {
+   "layer": "T4 minus document-dependent",
+   "kept": 336,
+   "removed": 70
+  },
+  {
+   "layer": "T5 length 30-1200",
+   "kept": 276,
+   "removed": 60
+  },
+  {
+   "layer": "H fallback evaluation (from T5 eligible)",
+   "kept": 20,
+   "eligible": 30
+  },
+  {
+   "layer": "H2 in-distribution evaluation (singletons of T5 minus H clusters)",
+   "kept": 40,
+   "eligible": 201
+  },
+  {
+   "layer": "T6 training = T5 minus case clusters of H and H2",
+   "kept": 216,
+   "removed": 60
+  },
+  {
+   "layer": "case clusters among training questions",
+   "kept": 187,
+   "multi_question_clusters": 17
+  }
+ ],
+ "train": {
+  "195": {
+   "topic": "其他",
+   "len": 907,
+   "flags": [
+    "criminal",
+    "corporate",
+    "local"
+   ],
+   "sha": "bc72ab5857f62539",
+   "cluster": "195"
+  },
+  "956": {
+   "topic": "房产",
+   "len": 734,
+   "flags": [
+    "crossborder",
+    "local"
+   ],
+   "sha": "c75fd4b88c075291",
+   "cluster": "956"
+  },
+  "1089": {
+   "topic": "消费",
+   "len": 510,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "bb398bed12628a4b",
+   "cluster": "1089"
+  },
+  "1092": {
+   "topic": "其他",
+   "len": 612,
+   "flags": [],
+   "sha": "b03ee15dcebf40f4",
+   "cluster": "1092"
+  },
+  "1129": {
+   "topic": "其他",
+   "len": 476,
+   "flags": [],
+   "sha": "908506b4d272cc54",
+   "cluster": "1129"
+  },
+  "1248": {
+   "topic": "劳动",
+   "len": 501,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "2c070b7f285cf093",
+   "cluster": "1248"
+  },
+  "1305": {
+   "topic": "债权债务",
+   "len": 1045,
+   "flags": [
+    "criminal",
+    "academic"
+   ],
+   "sha": "bf84458e40870660",
+   "cluster": "1305"
+  },
+  "1366": {
+   "topic": "其他",
+   "len": 324,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "edc27dbc129a36ff",
+   "cluster": "1366"
+  },
+  "1395": {
+   "topic": "侵权",
+   "len": 707,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "37ac2f8db670108c",
+   "cluster": "1395"
+  },
+  "1456": {
+   "topic": "房产",
+   "len": 237,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "b663893953cb1c9e",
+   "cluster": "1456"
+  },
+  "1752": {
+   "topic": "其他",
+   "len": 195,
+   "flags": [
+    "academic"
+   ],
+   "sha": "6f2b9f11818b9b65",
+   "cluster": "1752"
+  },
+  "2089": {
+   "topic": "侵权",
+   "len": 214,
+   "flags": [
+    "academic"
+   ],
+   "sha": "3a02e4ecfab3d8ca",
+   "cluster": "2089"
+  },
+  "2473": {
+   "topic": "劳动",
+   "len": 1123,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "f0453adc7cc35f2c",
+   "cluster": "2473"
+  },
+  "2532": {
+   "topic": "劳动",
+   "len": 421,
+   "flags": [],
+   "sha": "b10b1c2f45dc5544",
+   "cluster": "2532"
+  },
+  "2689": {
+   "topic": "债权债务",
+   "len": 404,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "a5bbd3f5db787777",
+   "cluster": "2689"
+  },
+  "2909": {
+   "topic": "劳动",
+   "len": 822,
+   "flags": [
+    "crossborder",
+    "corporate",
+    "drafting"
+   ],
+   "sha": "eddcfa76ea00017d",
+   "cluster": "2909"
+  },
+  "3130": {
+   "topic": "房产",
+   "len": 187,
+   "flags": [],
+   "sha": "04a0496202d92f8e",
+   "cluster": "3130"
+  },
+  "3137": {
+   "topic": "其他",
+   "len": 193,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "86c487872ca30695",
+   "cluster": "3137"
+  },
+  "3466": {
+   "topic": "其他",
+   "len": 403,
+   "flags": [],
+   "sha": "661c3a88ebd733eb",
+   "cluster": "3466"
+  },
+  "3526": {
+   "topic": "劳动",
+   "len": 615,
+   "flags": [],
+   "sha": "e6b5fe89ecfa6b3c",
+   "cluster": "3526"
+  },
+  "3531": {
+   "topic": "房产",
+   "len": 720,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "d9481256b7311ab9",
+   "cluster": "3531"
+  },
+  "4065": {
+   "topic": "债权债务",
+   "len": 701,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "1de1d56999a1491a",
+   "cluster": "4065"
+  },
+  "4254": {
+   "topic": "债权债务",
+   "len": 628,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "1212c34e2778fb70",
+   "cluster": "4254"
+  },
+  "4442": {
+   "topic": "其他",
+   "len": 1174,
+   "flags": [
+    "crossborder",
+    "corporate",
+    "drafting"
+   ],
+   "sha": "dbfc8858381960b5",
+   "cluster": "4442"
+  },
+  "4457": {
+   "topic": "其他",
+   "len": 425,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "c209e432c339e907",
+   "cluster": "4457"
+  },
+  "4491": {
+   "topic": "房产",
+   "len": 750,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "9ac93eeb5e35019d",
+   "cluster": "4457"
+  },
+  "4571": {
+   "topic": "债权债务",
+   "len": 766,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e69f878fa2ee2603",
+   "cluster": "4571"
+  },
+  "4635": {
+   "topic": "其他",
+   "len": 422,
+   "flags": [],
+   "sha": "3fe01ad461ac904a",
+   "cluster": "4457"
+  },
+  "4687": {
+   "topic": "债权债务",
+   "len": 794,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "a5a1db37d6a0035c",
+   "cluster": "4254"
+  },
+  "4756": {
+   "topic": "债权债务",
+   "len": 753,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "caa067015ef9f80b",
+   "cluster": "4756"
+  },
+  "4863": {
+   "topic": "其他",
+   "len": 559,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "831b9bca8b9784cf",
+   "cluster": "4863"
+  },
+  "4968": {
+   "topic": "债权债务",
+   "len": 515,
+   "flags": [],
+   "sha": "4755ecfbcb7fe5b9",
+   "cluster": "4968"
+  },
+  "5466": {
+   "topic": "其他",
+   "len": 1055,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "470354b408c3a182",
+   "cluster": "5466"
+  },
+  "5832": {
+   "topic": "婚姻家庭继承",
+   "len": 332,
+   "flags": [],
+   "sha": "8599b96d777ee8df",
+   "cluster": "5832"
+  },
+  "6234": {
+   "topic": "劳动",
+   "len": 457,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "ceeb1a81cca1ab1f",
+   "cluster": "6234"
+  },
+  "6577": {
+   "topic": "劳动",
+   "len": 220,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "1ac346d7056dc9de",
+   "cluster": "6577"
+  },
+  "6846": {
+   "topic": "其他",
+   "len": 388,
+   "flags": [
+    "crossborder",
+    "corporate"
+   ],
+   "sha": "bf9525e3c983766e",
+   "cluster": "6846"
+  },
+  "6937": {
+   "topic": "其他",
+   "len": 623,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "fffc02582bb7380a",
+   "cluster": "6937"
+  },
+  "6952": {
+   "topic": "婚姻家庭继承",
+   "len": 448,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "e5cf187c0b20007a",
+   "cluster": "6952"
+  },
+  "7369": {
+   "topic": "其他",
+   "len": 553,
+   "flags": [
+    "crossborder"
+   ],
+   "sha": "a8d30f390b261c52",
+   "cluster": "7369"
+  },
+  "7852": {
+   "topic": "房产",
+   "len": 397,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "958745983329cf76",
+   "cluster": "7852"
+  },
+  "7928": {
+   "topic": "劳动",
+   "len": 892,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "186bbc8c96877c54",
+   "cluster": "7928"
+  },
+  "7980": {
+   "topic": "房产",
+   "len": 208,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e5fd5e9bc291fd2f",
+   "cluster": "7980"
+  },
+  "7992": {
+   "topic": "其他",
+   "len": 242,
+   "flags": [
+    "local"
+   ],
+   "sha": "08f8c5b943e150a3",
+   "cluster": "7992"
+  },
+  "8022": {
+   "topic": "其他",
+   "len": 488,
+   "flags": [
+    "crossborder",
+    "local"
+   ],
+   "sha": "d773f8b7b5006980",
+   "cluster": "8022"
+  },
+  "8146": {
+   "topic": "房产",
+   "len": 460,
+   "flags": [],
+   "sha": "7ae0c1c0e668a8bb",
+   "cluster": "8146"
+  },
+  "8227": {
+   "topic": "劳动",
+   "len": 843,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "5fbc63cc2efb2f8c",
+   "cluster": "8227"
+  },
+  "8411": {
+   "topic": "劳动",
+   "len": 396,
+   "flags": [],
+   "sha": "c21185b910188c27",
+   "cluster": "8411"
+  },
+  "8626": {
+   "topic": "消费",
+   "len": 633,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "f1b8412185e3ba58",
+   "cluster": "8626"
+  },
+  "8800": {
+   "topic": "债权债务",
+   "len": 641,
+   "flags": [
+    "local"
+   ],
+   "sha": "bccfa1069933e8a3",
+   "cluster": "8800"
+  },
+  "8873": {
+   "topic": "其他",
+   "len": 164,
+   "flags": [
+    "criminal",
+    "crossborder"
+   ],
+   "sha": "08efd54701340eb6",
+   "cluster": "8873"
+  },
+  "8881": {
+   "topic": "其他",
+   "len": 157,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "92b112f220111a7d",
+   "cluster": "8881"
+  },
+  "9051": {
+   "topic": "债权债务",
+   "len": 127,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e10b14b4c382b3db",
+   "cluster": "9051"
+  },
+  "9147": {
+   "topic": "房产",
+   "len": 635,
+   "flags": [],
+   "sha": "a098909a44ae1726",
+   "cluster": "8817"
+  },
+  "9186": {
+   "topic": "劳动",
+   "len": 968,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "68617aaeeb27efa0",
+   "cluster": "9186"
+  },
+  "9497": {
+   "topic": "侵权",
+   "len": 267,
+   "flags": [],
+   "sha": "f549f9165f04c41b",
+   "cluster": "9497"
+  },
+  "9704": {
+   "topic": "婚姻家庭继承",
+   "len": 673,
+   "flags": [
+    "crossborder"
+   ],
+   "sha": "32af5274b3b79561",
+   "cluster": "9704"
+  },
+  "9714": {
+   "topic": "婚姻家庭继承",
+   "len": 566,
+   "flags": [
+    "crossborder",
+    "local"
+   ],
+   "sha": "d5a13f330e3a4d65",
+   "cluster": "9714"
+  },
+  "9913": {
+   "topic": "其他",
+   "len": 52,
+   "flags": [
+    "criminal",
+    "crossborder"
+   ],
+   "sha": "505003a95d1f3e7f",
+   "cluster": "9913"
+  },
+  "9957": {
+   "topic": "债权债务",
+   "len": 106,
+   "flags": [],
+   "sha": "3a9980ab699f4361",
+   "cluster": "9957"
+  },
+  "9980": {
+   "topic": "房产",
+   "len": 567,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "224e9772dfdacc47",
+   "cluster": "9980"
+  },
+  "10138": {
+   "topic": "其他",
+   "len": 253,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "2f1e02c884f56fcd",
+   "cluster": "10138"
+  },
+  "10173": {
+   "topic": "劳动",
+   "len": 731,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e501b61e27394340",
+   "cluster": "10173"
+  },
+  "11133": {
+   "topic": "其他",
+   "len": 96,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "ab5ae43e3c47be1e",
+   "cluster": "11133"
+  },
+  "11926": {
+   "topic": "房产",
+   "len": 431,
+   "flags": [],
+   "sha": "b5ad22284e7f8449",
+   "cluster": "11926"
+  },
+  "12316": {
+   "topic": "债权债务",
+   "len": 1003,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "873994226aed3177",
+   "cluster": "12316"
+  },
+  "13070": {
+   "topic": "其他",
+   "len": 861,
+   "flags": [],
+   "sha": "052eacdea2292074",
+   "cluster": "13070"
+  },
+  "13366": {
+   "topic": "劳动",
+   "len": 1119,
+   "flags": [
+    "local"
+   ],
+   "sha": "4c17c0b5b5843842",
+   "cluster": "13366"
+  },
+  "14041": {
+   "topic": "侵权",
+   "len": 528,
+   "flags": [],
+   "sha": "fc3163c6cb4a9afe",
+   "cluster": "14041"
+  },
+  "14311": {
+   "topic": "婚姻家庭继承",
+   "len": 1118,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "44afbf7249657df3",
+   "cluster": "14311"
+  },
+  "14405": {
+   "topic": "其他",
+   "len": 264,
+   "flags": [
+    "criminal",
+    "academic"
+   ],
+   "sha": "6dead25eaf79f50c",
+   "cluster": "14405"
+  },
+  "14415": {
+   "topic": "债权债务",
+   "len": 679,
+   "flags": [],
+   "sha": "3cd4cf285716831f",
+   "cluster": "14415"
+  },
+  "14483": {
+   "topic": "婚姻家庭继承",
+   "len": 928,
+   "flags": [
+    "crossborder",
+    "corporate",
+    "local"
+   ],
+   "sha": "ae3dee191bdfaacd",
+   "cluster": "14483"
+  },
+  "14746": {
+   "topic": "债权债务",
+   "len": 912,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "95e21a7c098c3048",
+   "cluster": "14746"
+  },
+  "14838": {
+   "topic": "其他",
+   "len": 72,
+   "flags": [
+    "crossborder"
+   ],
+   "sha": "a1ad450f9d598e09",
+   "cluster": "14838"
+  },
+  "14858": {
+   "topic": "房产",
+   "len": 474,
+   "flags": [
+    "local"
+   ],
+   "sha": "9db890df983fbed2",
+   "cluster": "14858"
+  },
+  "14862": {
+   "topic": "其他",
+   "len": 697,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "aeee2843f504c00d",
+   "cluster": "14862"
+  },
+  "14931": {
+   "topic": "其他",
+   "len": 290,
+   "flags": [],
+   "sha": "a678f75c2f514f68",
+   "cluster": "14931"
+  },
+  "14991": {
+   "topic": "其他",
+   "len": 162,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "2b2c5843cbfb6489",
+   "cluster": "14991"
+  },
+  "15233": {
+   "topic": "其他",
+   "len": 993,
+   "flags": [
+    "crossborder",
+    "drafting"
+   ],
+   "sha": "80ae7aadf6270829",
+   "cluster": "15233"
+  },
+  "15241": {
+   "topic": "婚姻家庭继承",
+   "len": 462,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "15e641b94163daf5",
+   "cluster": "15241"
+  },
+  "16069": {
+   "topic": "房产",
+   "len": 476,
+   "flags": [],
+   "sha": "b2002808c5c0ccd9",
+   "cluster": "16069"
+  },
+  "16578": {
+   "topic": "婚姻家庭继承",
+   "len": 288,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "def2ae8a9e9bf62e",
+   "cluster": "16578"
+  },
+  "16771": {
+   "topic": "侵权",
+   "len": 277,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "d831b4126e2a05fd",
+   "cluster": "16771"
+  },
+  "17262": {
+   "topic": "劳动",
+   "len": 522,
+   "flags": [
+    "local"
+   ],
+   "sha": "0976ff5852ddfc21",
+   "cluster": "9186"
+  },
+  "17670": {
+   "topic": "消费",
+   "len": 708,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "674f27ed1f510846",
+   "cluster": "17670"
+  },
+  "17707": {
+   "topic": "债权债务",
+   "len": 347,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "bd8675c00581d64d",
+   "cluster": "17707"
+  },
+  "17739": {
+   "topic": "消费",
+   "len": 788,
+   "flags": [
+    "local"
+   ],
+   "sha": "e01ba8cf545c1a41",
+   "cluster": "17739"
+  },
+  "18041": {
+   "topic": "房产",
+   "len": 844,
+   "flags": [
+    "criminal",
+    "local"
+   ],
+   "sha": "c2c03eeaf788cbe2",
+   "cluster": "18041"
+  },
+  "18156": {
+   "topic": "房产",
+   "len": 900,
+   "flags": [],
+   "sha": "0427220ba5c6c10c",
+   "cluster": "13070"
+  },
+  "18289": {
+   "topic": "婚姻家庭继承",
+   "len": 346,
+   "flags": [
+    "crossborder",
+    "drafting"
+   ],
+   "sha": "5f64d62ac7cdc8b4",
+   "cluster": "18289"
+  },
+  "18381": {
+   "topic": "房产",
+   "len": 387,
+   "flags": [],
+   "sha": "53f1303daa5aca12",
+   "cluster": "18381"
+  },
+  "18673": {
+   "topic": "其他",
+   "len": 155,
+   "flags": [
+    "criminal",
+    "academic"
+   ],
+   "sha": "de1aa1629f6385d2",
+   "cluster": "18673"
+  },
+  "19010": {
+   "topic": "其他",
+   "len": 204,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "59df721dfa4b0b07",
+   "cluster": "19010"
+  },
+  "19838": {
+   "topic": "劳动",
+   "len": 806,
+   "flags": [],
+   "sha": "1d8d5a758f03785c",
+   "cluster": "19838"
+  },
+  "20038": {
+   "topic": "其他",
+   "len": 492,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "54fe2c49a5b18468",
+   "cluster": "20038"
+  },
+  "20245": {
+   "topic": "债权债务",
+   "len": 635,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "67ac9c41739a8143",
+   "cluster": "20245"
+  },
+  "20290": {
+   "topic": "其他",
+   "len": 204,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "22500129932bec2a",
+   "cluster": "20290"
+  },
+  "20453": {
+   "topic": "劳动",
+   "len": 142,
+   "flags": [
+    "local"
+   ],
+   "sha": "6e93e3921aee67b9",
+   "cluster": "20453"
+  },
+  "21044": {
+   "topic": "其他",
+   "len": 225,
+   "flags": [],
+   "sha": "d65a502a023ec584",
+   "cluster": "21044"
+  },
+  "21305": {
+   "topic": "债权债务",
+   "len": 533,
+   "flags": [
+    "crossborder",
+    "corporate",
+    "local"
+   ],
+   "sha": "00bbb24545df64ea",
+   "cluster": "21305"
+  },
+  "21362": {
+   "topic": "其他",
+   "len": 484,
+   "flags": [],
+   "sha": "6c36af8961929097",
+   "cluster": "21362"
+  },
+  "21371": {
+   "topic": "房产",
+   "len": 629,
+   "flags": [],
+   "sha": "56feb6da583e9158",
+   "cluster": "21362"
+  },
+  "21396": {
+   "topic": "其他",
+   "len": 789,
+   "flags": [],
+   "sha": "15c3999965ca13dd",
+   "cluster": "21362"
+  },
+  "21509": {
+   "topic": "侵权",
+   "len": 1156,
+   "flags": [
+    "criminal",
+    "local",
+    "drafting"
+   ],
+   "sha": "17199a4e3c65e824",
+   "cluster": "21509"
+  },
+  "21882": {
+   "topic": "侵权",
+   "len": 357,
+   "flags": [
+    "criminal",
+    "academic"
+   ],
+   "sha": "a50dc61ea6ff88e9",
+   "cluster": "21882"
+  },
+  "21983": {
+   "topic": "其他",
+   "len": 395,
+   "flags": [],
+   "sha": "8e7c0560ea86b500",
+   "cluster": "21362"
+  },
+  "21996": {
+   "topic": "房产",
+   "len": 575,
+   "flags": [],
+   "sha": "4f0e154ecef1ee06",
+   "cluster": "21362"
+  },
+  "22224": {
+   "topic": "劳动",
+   "len": 356,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "7c07bb8e28602927",
+   "cluster": "22224"
+  },
+  "22472": {
+   "topic": "其他",
+   "len": 668,
+   "flags": [],
+   "sha": "becaa9a7513e9dc5",
+   "cluster": "21362"
+  },
+  "22952": {
+   "topic": "劳动",
+   "len": 607,
+   "flags": [],
+   "sha": "6806397f8f46faf8",
+   "cluster": "19838"
+  },
+  "23161": {
+   "topic": "其他",
+   "len": 1071,
+   "flags": [
+    "criminal",
+    "crossborder"
+   ],
+   "sha": "cb14c8b31b1a1343",
+   "cluster": "23161"
+  },
+  "23167": {
+   "topic": "其他",
+   "len": 239,
+   "flags": [
+    "criminal",
+    "crossborder"
+   ],
+   "sha": "12766abb681b979b",
+   "cluster": "23161"
+  },
+  "23230": {
+   "topic": "劳动",
+   "len": 902,
+   "flags": [],
+   "sha": "8ded0ba0761cfe64",
+   "cluster": "23230"
+  },
+  "23242": {
+   "topic": "侵权",
+   "len": 312,
+   "flags": [],
+   "sha": "87cfab001963017a",
+   "cluster": "23242"
+  },
+  "23651": {
+   "topic": "消费",
+   "len": 592,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "d883f1bc0e32f385",
+   "cluster": "21044"
+  },
+  "24015": {
+   "topic": "其他",
+   "len": 594,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "a67c081d23c88146",
+   "cluster": "21044"
+  },
+  "24064": {
+   "topic": "其他",
+   "len": 241,
+   "flags": [],
+   "sha": "636cf27e19881145",
+   "cluster": "24064"
+  },
+  "24164": {
+   "topic": "劳动",
+   "len": 1037,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "a88e19f35397466e",
+   "cluster": "9186"
+  },
+  "24194": {
+   "topic": "债权债务",
+   "len": 528,
+   "flags": [
+    "criminal",
+    "academic"
+   ],
+   "sha": "338c899a5f3af89d",
+   "cluster": "24194"
+  },
+  "24613": {
+   "topic": "债权债务",
+   "len": 491,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "f59b34593a64ed54",
+   "cluster": "24613"
+  },
+  "25813": {
+   "topic": "房产",
+   "len": 1117,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "f5dc35b4cffa6024",
+   "cluster": "25813"
+  },
+  "25842": {
+   "topic": "劳动",
+   "len": 1104,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "8c1939003a84a69f",
+   "cluster": "25842"
+  },
+  "25848": {
+   "topic": "劳动",
+   "len": 1146,
+   "flags": [
+    "local"
+   ],
+   "sha": "6cb78ba7d543a0bf",
+   "cluster": "24305"
+  },
+  "25961": {
+   "topic": "其他",
+   "len": 872,
+   "flags": [
+    "local",
+    "outdated"
+   ],
+   "sha": "0fb8b2a902cdfb35",
+   "cluster": "25961"
+  },
+  "26199": {
+   "topic": "债权债务",
+   "len": 602,
+   "flags": [],
+   "sha": "77df49cf2845a4a4",
+   "cluster": "26199"
+  },
+  "27164": {
+   "topic": "房产",
+   "len": 358,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "3fb88bf78b85caa3",
+   "cluster": "10138"
+  },
+  "27351": {
+   "topic": "债权债务",
+   "len": 77,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "cb9382f6cb2fc336",
+   "cluster": "27351"
+  },
+  "27698": {
+   "topic": "其他",
+   "len": 234,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "6b7f5584624cc960",
+   "cluster": "27698"
+  },
+  "27981": {
+   "topic": "侵权",
+   "len": 212,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "0152b192ad632b8b",
+   "cluster": "27981"
+  },
+  "28066": {
+   "topic": "侵权",
+   "len": 569,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "451869292ddf2c1e",
+   "cluster": "28066"
+  },
+  "28346": {
+   "topic": "其他",
+   "len": 498,
+   "flags": [],
+   "sha": "9f18497bd6a32c46",
+   "cluster": "28346"
+  },
+  "28369": {
+   "topic": "其他",
+   "len": 440,
+   "flags": [],
+   "sha": "588a4b6e01aa413b",
+   "cluster": "28346"
+  },
+  "28877": {
+   "topic": "侵权",
+   "len": 448,
+   "flags": [],
+   "sha": "a35abc984e9fa6fd",
+   "cluster": "28877"
+  },
+  "29120": {
+   "topic": "房产",
+   "len": 532,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "8a06306e3a9a350a",
+   "cluster": "29120"
+  },
+  "29581": {
+   "topic": "其他",
+   "len": 359,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "57a2e89c900eeffd",
+   "cluster": "29581"
+  },
+  "29582": {
+   "topic": "消费",
+   "len": 196,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "0b1fb969c08d015b",
+   "cluster": "29582"
+  },
+  "30977": {
+   "topic": "债权债务",
+   "len": 88,
+   "flags": [
+    "academic"
+   ],
+   "sha": "bb874febb5fbe88a",
+   "cluster": "30977"
+  },
+  "32430": {
+   "topic": "侵权",
+   "len": 884,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "cf1b26256ce37269",
+   "cluster": "28066"
+  },
+  "32443": {
+   "topic": "债权债务",
+   "len": 600,
+   "flags": [],
+   "sha": "0ee5a81530106feb",
+   "cluster": "32443"
+  },
+  "32458": {
+   "topic": "其他",
+   "len": 371,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "9b82580632029bc2",
+   "cluster": "32458"
+  },
+  "32908": {
+   "topic": "侵权",
+   "len": 84,
+   "flags": [],
+   "sha": "70ebbd3e6cbc338f",
+   "cluster": "32908"
+  },
+  "34189": {
+   "topic": "债权债务",
+   "len": 1082,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "779e571d6259abd2",
+   "cluster": "13070"
+  },
+  "34251": {
+   "topic": "房产",
+   "len": 834,
+   "flags": [
+    "local"
+   ],
+   "sha": "2f5d62b77276433b",
+   "cluster": "34251"
+  },
+  "34277": {
+   "topic": "房产",
+   "len": 438,
+   "flags": [],
+   "sha": "49a0219461e57332",
+   "cluster": "34277"
+  },
+  "35083": {
+   "topic": "其他",
+   "len": 868,
+   "flags": [
+    "criminal",
+    "corporate",
+    "drafting"
+   ],
+   "sha": "e6ebb0a4b52c1faf",
+   "cluster": "35083"
+  },
+  "35332": {
+   "topic": "其他",
+   "len": 195,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "12dc67c149d0da3e",
+   "cluster": "35332"
+  },
+  "35593": {
+   "topic": "债权债务",
+   "len": 751,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "14d27580fe3341fc",
+   "cluster": "35587"
+  },
+  "35759": {
+   "topic": "其他",
+   "len": 387,
+   "flags": [],
+   "sha": "59d64e2e540e5692",
+   "cluster": "35759"
+  },
+  "35963": {
+   "topic": "劳动",
+   "len": 504,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "853956f2129e9fa3",
+   "cluster": "35963"
+  },
+  "36068": {
+   "topic": "劳动",
+   "len": 775,
+   "flags": [
+    "local"
+   ],
+   "sha": "c65ac6b37cffb66e",
+   "cluster": "35963"
+  },
+  "36076": {
+   "topic": "劳动",
+   "len": 755,
+   "flags": [
+    "local"
+   ],
+   "sha": "dbb35ef45de1592c",
+   "cluster": "9186"
+  },
+  "36506": {
+   "topic": "房产",
+   "len": 1000,
+   "flags": [
+    "local"
+   ],
+   "sha": "6a2a067597f3e682",
+   "cluster": "36506"
+  },
+  "36696": {
+   "topic": "房产",
+   "len": 149,
+   "flags": [],
+   "sha": "b52fdb5595d5fd63",
+   "cluster": "36696"
+  },
+  "37900": {
+   "topic": "房产",
+   "len": 1024,
+   "flags": [],
+   "sha": "97192017daca98ae",
+   "cluster": "36506"
+  },
+  "38067": {
+   "topic": "婚姻家庭继承",
+   "len": 252,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "419b826dece04adb",
+   "cluster": "38067"
+  },
+  "38522": {
+   "topic": "债权债务",
+   "len": 366,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "6ecbd225a7035a6c",
+   "cluster": "38522"
+  },
+  "38822": {
+   "topic": "其他",
+   "len": 1062,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "bcae46dda0101182",
+   "cluster": "38822"
+  },
+  "38907": {
+   "topic": "其他",
+   "len": 554,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "a20a76a2cb0f768b",
+   "cluster": "38907"
+  },
+  "39445": {
+   "topic": "其他",
+   "len": 45,
+   "flags": [],
+   "sha": "4b98ffc1db50f999",
+   "cluster": "39445"
+  },
+  "40754": {
+   "topic": "其他",
+   "len": 673,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "50831406179c03f3",
+   "cluster": "40754"
+  },
+  "40875": {
+   "topic": "婚姻家庭继承",
+   "len": 1191,
+   "flags": [
+    "crossborder",
+    "local"
+   ],
+   "sha": "d6fa308e8fa7e336",
+   "cluster": "40875"
+  },
+  "40928": {
+   "topic": "其他",
+   "len": 1159,
+   "flags": [
+    "crossborder",
+    "drafting"
+   ],
+   "sha": "612112662aa1af43",
+   "cluster": "40928"
+  },
+  "41022": {
+   "topic": "侵权",
+   "len": 349,
+   "flags": [],
+   "sha": "cf8ada9be35d47c8",
+   "cluster": "41022"
+  },
+  "41246": {
+   "topic": "劳动",
+   "len": 856,
+   "flags": [],
+   "sha": "ad788623fa29cef5",
+   "cluster": "41246"
+  },
+  "41522": {
+   "topic": "侵权",
+   "len": 288,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "6893e57194cf53b5",
+   "cluster": "41522"
+  },
+  "41557": {
+   "topic": "房产",
+   "len": 925,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "6396a99290a946db",
+   "cluster": "41557"
+  },
+  "41648": {
+   "topic": "婚姻家庭继承",
+   "len": 609,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "16c5d0e26acadd02",
+   "cluster": "41648"
+  },
+  "41651": {
+   "topic": "债权债务",
+   "len": 719,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "e265435884f4acb3",
+   "cluster": "40872"
+  },
+  "41918": {
+   "topic": "其他",
+   "len": 64,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "779ce6a17bc55071",
+   "cluster": "41918"
+  },
+  "42571": {
+   "topic": "侵权",
+   "len": 763,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "f890b7b430ad4721",
+   "cluster": "42571"
+  },
+  "42693": {
+   "topic": "劳动",
+   "len": 280,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "7004d628e8821ff4",
+   "cluster": "42693"
+  },
+  "43101": {
+   "topic": "劳动",
+   "len": 451,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "67f6b5b283e30adc",
+   "cluster": "43101"
+  },
+  "43314": {
+   "topic": "其他",
+   "len": 976,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "f5d3609ec0f35e9f",
+   "cluster": "43314"
+  },
+  "43408": {
+   "topic": "婚姻家庭继承",
+   "len": 1065,
+   "flags": [],
+   "sha": "4bd7e69a1723ff2c",
+   "cluster": "43408"
+  },
+  "43456": {
+   "topic": "其他",
+   "len": 384,
+   "flags": [],
+   "sha": "65fe6cfc11055e7f",
+   "cluster": "43456"
+  },
+  "43482": {
+   "topic": "劳动",
+   "len": 1067,
+   "flags": [
+    "crossborder"
+   ],
+   "sha": "e9d5167b112a9fe6",
+   "cluster": "43482"
+  },
+  "43489": {
+   "topic": "侵权",
+   "len": 442,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "b4062d259278e373",
+   "cluster": "43489"
+  },
+  "43503": {
+   "topic": "劳动",
+   "len": 973,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "2f43100b715f9c56",
+   "cluster": "43503"
+  },
+  "43515": {
+   "topic": "债权债务",
+   "len": 845,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "5e809e41b5b2172a",
+   "cluster": "43515"
+  },
+  "43627": {
+   "topic": "债权债务",
+   "len": 1059,
+   "flags": [
+    "local",
+    "drafting"
+   ],
+   "sha": "15d9af79950659bc",
+   "cluster": "43627"
+  },
+  "43954": {
+   "topic": "劳动",
+   "len": 461,
+   "flags": [
+    "local",
+    "drafting"
+   ],
+   "sha": "8869c96896d9a65d",
+   "cluster": "43954"
+  },
+  "44112": {
+   "topic": "劳动",
+   "len": 1017,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "92aa7eda082640a3",
+   "cluster": "44112"
+  },
+  "44352": {
+   "topic": "消费",
+   "len": 785,
+   "flags": [],
+   "sha": "33ed0aaac7bf324b",
+   "cluster": "44352"
+  },
+  "44360": {
+   "topic": "劳动",
+   "len": 623,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "b578fbf9001d75a1",
+   "cluster": "44360"
+  },
+  "44362": {
+   "topic": "劳动",
+   "len": 516,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "71fd3d661733eb85",
+   "cluster": "43489"
+  },
+  "44477": {
+   "topic": "劳动",
+   "len": 367,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "4546c7f4b0c7e92c",
+   "cluster": "43489"
+  },
+  "44719": {
+   "topic": "房产",
+   "len": 267,
+   "flags": [],
+   "sha": "8cccb4ac1465013b",
+   "cluster": "44719"
+  },
+  "44845": {
+   "topic": "侵权",
+   "len": 638,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "9e94e04a8664477a",
+   "cluster": "44845"
+  },
+  "44887": {
+   "topic": "债权债务",
+   "len": 774,
+   "flags": [],
+   "sha": "d84c4c1649068c70",
+   "cluster": "44887"
+  },
+  "45006": {
+   "topic": "债权债务",
+   "len": 1090,
+   "flags": [],
+   "sha": "b860c2b91937d897",
+   "cluster": "44887"
+  },
+  "45095": {
+   "topic": "债权债务",
+   "len": 817,
+   "flags": [
+    "outdated"
+   ],
+   "sha": "340313639950aa79",
+   "cluster": "44887"
+  },
+  "45192": {
+   "topic": "债权债务",
+   "len": 750,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "f7b8d3264792a552",
+   "cluster": "45192"
+  },
+  "45234": {
+   "topic": "债权债务",
+   "len": 848,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "00ba4b5804141407",
+   "cluster": "45234"
+  },
+  "45407": {
+   "topic": "劳动",
+   "len": 1061,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "86d915f91842c6f8",
+   "cluster": "45407"
+  },
+  "45491": {
+   "topic": "债权债务",
+   "len": 1057,
+   "flags": [
+    "local"
+   ],
+   "sha": "81c4f2150a9029bc",
+   "cluster": "45491"
+  },
+  "45575": {
+   "topic": "其他",
+   "len": 284,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "adf898350c213c1c",
+   "cluster": "45575"
+  },
+  "45734": {
+   "topic": "债权债务",
+   "len": 586,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "294e163c87961443",
+   "cluster": "45734"
+  },
+  "45754": {
+   "topic": "劳动",
+   "len": 678,
+   "flags": [],
+   "sha": "8003a1e384dda405",
+   "cluster": "45754"
+  },
+  "45950": {
+   "topic": "债权债务",
+   "len": 416,
+   "flags": [],
+   "sha": "522473c63a71f8c5",
+   "cluster": "45950"
+  },
+  "46293": {
+   "topic": "房产",
+   "len": 667,
+   "flags": [],
+   "sha": "f932ad24af181cce",
+   "cluster": "36506"
+  },
+  "46433": {
+   "topic": "侵权",
+   "len": 1033,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "982410e238885256",
+   "cluster": "46433"
+  },
+  "46528": {
+   "topic": "房产",
+   "len": 366,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "bd829b9ad7bd02de",
+   "cluster": "46528"
+  },
+  "47049": {
+   "topic": "其他",
+   "len": 91,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "58a43c590bc491fb",
+   "cluster": "47049"
+  },
+  "47077": {
+   "topic": "侵权",
+   "len": 844,
+   "flags": [
+    "criminal",
+    "drafting"
+   ],
+   "sha": "b41d938c90918063",
+   "cluster": "47077"
+  },
+  "47275": {
+   "topic": "房产",
+   "len": 1179,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "cccdba58739c4761",
+   "cluster": "47275"
+  },
+  "47365": {
+   "topic": "侵权",
+   "len": 451,
+   "flags": [
+    "outdated"
+   ],
+   "sha": "3f946f19ea41fadd",
+   "cluster": "47077"
+  },
+  "48076": {
+   "topic": "劳动",
+   "len": 639,
+   "flags": [
+    "academic"
+   ],
+   "sha": "d75d2d008944227b",
+   "cluster": "48076"
+  },
+  "48309": {
+   "topic": "劳动",
+   "len": 776,
+   "flags": [],
+   "sha": "1b44bdbcd63e2afa",
+   "cluster": "48309"
+  },
+  "49188": {
+   "topic": "劳动",
+   "len": 401,
+   "flags": [],
+   "sha": "16835778b89229df",
+   "cluster": "2473"
+  },
+  "49612": {
+   "topic": "债权债务",
+   "len": 359,
+   "flags": [
+    "crossborder"
+   ],
+   "sha": "bcfc8f1aacd854df",
+   "cluster": "49612"
+  },
+  "49614": {
+   "topic": "债权债务",
+   "len": 506,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "ec448eb129262efd",
+   "cluster": "49614"
+  },
+  "49692": {
+   "topic": "房产",
+   "len": 536,
+   "flags": [],
+   "sha": "f8d17e49bb169fc7",
+   "cluster": "49692"
+  },
+  "49787": {
+   "topic": "劳动",
+   "len": 263,
+   "flags": [
+    "local"
+   ],
+   "sha": "4a302c554eea7052",
+   "cluster": "49787"
+  },
+  "50371": {
+   "topic": "劳动",
+   "len": 53,
+   "flags": [
+    "outdated"
+   ],
+   "sha": "28798728853f4b70",
+   "cluster": "50371"
+  },
+  "51387": {
+   "topic": "债权债务",
+   "len": 58,
+   "flags": [],
+   "sha": "20b6d65de67d65ce",
+   "cluster": "51387"
+  }
+ },
+ "holdout": {
+  "382": {
+   "topic": "债权债务",
+   "len": 343,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "781d6cbb7d8e40d6",
+   "cluster": "382",
+   "part": "H2"
+  },
+  "1625": {
+   "topic": "婚姻家庭继承",
+   "len": 900,
+   "flags": [],
+   "sha": "b29d6f64db8eeec8",
+   "cluster": "1625",
+   "part": "H2"
+  },
+  "1675": {
+   "topic": "其他",
+   "len": 263,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "034086c8cf9fb141",
+   "cluster": "1675",
+   "part": "H2"
+  },
+  "2495": {
+   "topic": "劳动",
+   "len": 751,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "504d2991b80582ad",
+   "cluster": "2495",
+   "part": "H2"
+  },
+  "2648": {
+   "topic": "其他",
+   "len": 634,
+   "flags": [
+    "drafting",
+    "academic"
+   ],
+   "sha": "9ab293369e6a90c8",
+   "cluster": "2648",
+   "part": "H2"
+  },
+  "2718": {
+   "topic": "劳动",
+   "len": 410,
+   "flags": [],
+   "sha": "d84ed4ae3e2354e6",
+   "cluster": "2718",
+   "part": "H"
+  },
+  "3206": {
+   "topic": "劳动",
+   "len": 426,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e1bed7b98f5c7100",
+   "cluster": "3206",
+   "part": "H2"
+  },
+  "4180": {
+   "topic": "劳动",
+   "len": 541,
+   "flags": [
+    "corporate",
+    "drafting"
+   ],
+   "sha": "86cc08a187bf2813",
+   "cluster": "4180",
+   "part": "H2"
+  },
+  "4586": {
+   "topic": "房产",
+   "len": 483,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "9849febe5d815222",
+   "cluster": "4586",
+   "part": "H2"
+  },
+  "4781": {
+   "topic": "其他",
+   "len": 351,
+   "flags": [],
+   "sha": "0e91b5a99527cefd",
+   "cluster": "4781",
+   "part": "H2"
+  },
+  "5764": {
+   "topic": "婚姻家庭继承",
+   "len": 600,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "0e7f9febe8c6f418",
+   "cluster": "5764",
+   "part": "H2"
+  },
+  "5972": {
+   "topic": "劳动",
+   "len": 413,
+   "flags": [],
+   "sha": "072c4805bf9d3fd6",
+   "cluster": "5972",
+   "part": "H2"
+  },
+  "6151": {
+   "topic": "消费",
+   "len": 715,
+   "flags": [],
+   "sha": "e1c6eceeaac15e27",
+   "cluster": "6151",
+   "part": "H"
+  },
+  "6179": {
+   "topic": "债权债务",
+   "len": 1078,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "8b3e1c0fabba2311",
+   "cluster": "6179",
+   "part": "H2"
+  },
+  "6865": {
+   "topic": "债权债务",
+   "len": 1002,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "348fa389fe97aa76",
+   "cluster": "6865",
+   "part": "H2"
+  },
+  "7171": {
+   "topic": "其他",
+   "len": 372,
+   "flags": [
+    "criminal",
+    "local"
+   ],
+   "sha": "7312bfac12c5ce0b",
+   "cluster": "7171",
+   "part": "H2"
+  },
+  "7202": {
+   "topic": "消费",
+   "len": 891,
+   "flags": [],
+   "sha": "03533244b8f83d1e",
+   "cluster": "7202",
+   "part": "H"
+  },
+  "7768": {
+   "topic": "其他",
+   "len": 914,
+   "flags": [
+    "criminal",
+    "corporate",
+    "local",
+    "drafting"
+   ],
+   "sha": "85e2795edd983186",
+   "cluster": "7768",
+   "part": "H2"
+  },
+  "8142": {
+   "topic": "房产",
+   "len": 639,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "117d786ce1d34523",
+   "cluster": "8142",
+   "part": "H"
+  },
+  "9122": {
+   "topic": "房产",
+   "len": 996,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "c35a8602130fbab1",
+   "cluster": "9122",
+   "part": "H"
+  },
+  "9348": {
+   "topic": "劳动",
+   "len": 926,
+   "flags": [],
+   "sha": "9a219743214c9581",
+   "cluster": "9348",
+   "part": "H"
+  },
+  "13413": {
+   "topic": "债权债务",
+   "len": 505,
+   "flags": [
+    "criminal",
+    "corporate",
+    "drafting"
+   ],
+   "sha": "bcfa546c4106fc9c",
+   "cluster": "13413",
+   "part": "H2"
+  },
+  "14680": {
+   "topic": "房产",
+   "len": 318,
+   "flags": [],
+   "sha": "0400125d2df962a9",
+   "cluster": "14680",
+   "part": "H2"
+  },
+  "16314": {
+   "topic": "劳动",
+   "len": 445,
+   "flags": [],
+   "sha": "d0b29acef249dc06",
+   "cluster": "16314",
+   "part": "H"
+  },
+  "16942": {
+   "topic": "房产",
+   "len": 831,
+   "flags": [],
+   "sha": "17bc01e77ea71548",
+   "cluster": "16942",
+   "part": "H"
+  },
+  "17053": {
+   "topic": "其他",
+   "len": 239,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "466cdf24e6b8da9c",
+   "cluster": "17053",
+   "part": "H2"
+  },
+  "18074": {
+   "topic": "房产",
+   "len": 525,
+   "flags": [],
+   "sha": "829ea0af2ac38c34",
+   "cluster": "18074",
+   "part": "H2"
+  },
+  "18182": {
+   "topic": "其他",
+   "len": 1178,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "02d3a0ce36e1b4e5",
+   "cluster": "18182",
+   "part": "H2"
+  },
+  "18426": {
+   "topic": "侵权",
+   "len": 820,
+   "flags": [],
+   "sha": "e98f08493b4c8657",
+   "cluster": "18426",
+   "part": "H"
+  },
+  "18855": {
+   "topic": "债权债务",
+   "len": 897,
+   "flags": [],
+   "sha": "1b69662060869c5c",
+   "cluster": "18855",
+   "part": "H"
+  },
+  "18863": {
+   "topic": "其他",
+   "len": 148,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "49aee8f8866579d1",
+   "cluster": "18863",
+   "part": "H2"
+  },
+  "19668": {
+   "topic": "劳动",
+   "len": 728,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "477263cd004ae657",
+   "cluster": "19668",
+   "part": "H2"
+  },
+  "19877": {
+   "topic": "婚姻家庭继承",
+   "len": 741,
+   "flags": [],
+   "sha": "2aa645c7ba9d734a",
+   "cluster": "19877",
+   "part": "H"
+  },
+  "21019": {
+   "topic": "债权债务",
+   "len": 452,
+   "flags": [
+    "outdated"
+   ],
+   "sha": "7aae46f033c24bec",
+   "cluster": "21019",
+   "part": "H2"
+  },
+  "21241": {
+   "topic": "侵权",
+   "len": 755,
+   "flags": [
+    "criminal",
+    "corporate",
+    "outdated"
+   ],
+   "sha": "6c80b1ce6c34f458",
+   "cluster": "21241",
+   "part": "H2"
+  },
+  "21289": {
+   "topic": "婚姻家庭继承",
+   "len": 681,
+   "flags": [
+    "criminal",
+    "corporate",
+    "outdated"
+   ],
+   "sha": "3185cb405924a0d2",
+   "cluster": "21289",
+   "part": "H2"
+  },
+  "24642": {
+   "topic": "房产",
+   "len": 638,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "bee3f06fc06f393f",
+   "cluster": "24642",
+   "part": "H2"
+  },
+  "25010": {
+   "topic": "消费",
+   "len": 1111,
+   "flags": [
+    "corporate",
+    "local"
+   ],
+   "sha": "528f64e1709e6dd6",
+   "cluster": "25010",
+   "part": "H2"
+  },
+  "25428": {
+   "topic": "劳动",
+   "len": 636,
+   "flags": [],
+   "sha": "8a1120fd96152ae1",
+   "cluster": "25428",
+   "part": "H"
+  },
+  "25898": {
+   "topic": "其他",
+   "len": 40,
+   "flags": [
+    "local",
+    "drafting"
+   ],
+   "sha": "4e7fc394f2739bea",
+   "cluster": "25898",
+   "part": "H2"
+  },
+  "26880": {
+   "topic": "消费",
+   "len": 302,
+   "flags": [],
+   "sha": "ad393d50465ba6c8",
+   "cluster": "26880",
+   "part": "H2"
+  },
+  "28243": {
+   "topic": "债权债务",
+   "len": 89,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "22cbe6d16373fbb6",
+   "cluster": "28243",
+   "part": "H2"
+  },
+  "29003": {
+   "topic": "婚姻家庭继承",
+   "len": 931,
+   "flags": [],
+   "sha": "45b882b804e8b81c",
+   "cluster": "29003",
+   "part": "H"
+  },
+  "29571": {
+   "topic": "侵权",
+   "len": 363,
+   "flags": [],
+   "sha": "6262909fa4f0123d",
+   "cluster": "29571",
+   "part": "H2"
+  },
+  "33430": {
+   "topic": "债权债务",
+   "len": 423,
+   "flags": [],
+   "sha": "3fc70294c7a9ba3b",
+   "cluster": "33430",
+   "part": "H2"
+  },
+  "34501": {
+   "topic": "劳动",
+   "len": 425,
+   "flags": [
+    "criminal",
+    "drafting"
+   ],
+   "sha": "79920e27bb6fa536",
+   "cluster": "34501",
+   "part": "H2"
+  },
+  "36099": {
+   "topic": "侵权",
+   "len": 906,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e49cbf829cf97683",
+   "cluster": "36099",
+   "part": "H2"
+  },
+  "38543": {
+   "topic": "侵权",
+   "len": 597,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "e676f8e04e77072d",
+   "cluster": "38543",
+   "part": "H2"
+  },
+  "38698": {
+   "topic": "房产",
+   "len": 465,
+   "flags": [
+    "corporate"
+   ],
+   "sha": "8b5d651750462307",
+   "cluster": "38698",
+   "part": "H2"
+  },
+  "38973": {
+   "topic": "其他",
+   "len": 174,
+   "flags": [
+    "crossborder",
+    "corporate"
+   ],
+   "sha": "9552375a0036821c",
+   "cluster": "38973",
+   "part": "H2"
+  },
+  "39925": {
+   "topic": "其他",
+   "len": 78,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "cb3ac5739a339d2d",
+   "cluster": "39925",
+   "part": "H2"
+  },
+  "43401": {
+   "topic": "债权债务",
+   "len": 611,
+   "flags": [],
+   "sha": "88176c1b9f9c1139",
+   "cluster": "43401",
+   "part": "H"
+  },
+  "43440": {
+   "topic": "劳动",
+   "len": 794,
+   "flags": [],
+   "sha": "bc8b2dd02f061b50",
+   "cluster": "43440",
+   "part": "H"
+  },
+  "44168": {
+   "topic": "劳动",
+   "len": 811,
+   "flags": [],
+   "sha": "403fc80da83b7882",
+   "cluster": "44168",
+   "part": "H"
+  },
+  "44563": {
+   "topic": "侵权",
+   "len": 692,
+   "flags": [],
+   "sha": "ce11f11d2a464fde",
+   "cluster": "44563",
+   "part": "H"
+  },
+  "45032": {
+   "topic": "债权债务",
+   "len": 998,
+   "flags": [
+    "drafting"
+   ],
+   "sha": "40242d73ddb5151a",
+   "cluster": "45032",
+   "part": "H"
+  },
+  "45660": {
+   "topic": "房产",
+   "len": 532,
+   "flags": [],
+   "sha": "31bc8a743d4fd977",
+   "cluster": "45660",
+   "part": "H"
+  },
+  "49092": {
+   "topic": "劳动",
+   "len": 724,
+   "flags": [
+    "criminal",
+    "corporate"
+   ],
+   "sha": "90182e240cc30b21",
+   "cluster": "49092",
+   "part": "H2"
+  },
+  "49497": {
+   "topic": "婚姻家庭继承",
+   "len": 864,
+   "flags": [],
+   "sha": "016faf9d2a9dfe1c",
+   "cluster": "49497",
+   "part": "H"
+  },
+  "50965": {
+   "topic": "债权债务",
+   "len": 88,
+   "flags": [
+    "criminal"
+   ],
+   "sha": "8bfe3b4670f36e88",
+   "cluster": "50965",
+   "part": "H2"
+  }
+ },
+ "candidate_clusters": [
+  "488",
+  "3207",
+  "4150",
+  "4163",
+  "5396",
+  "5432",
+  "6712",
+  "8799",
+  "11504",
+  "12837",
+  "15325",
+  "15595",
+  "16949",
+  "19281",
+  "19751",
+  "26941",
+  "27067",
+  "29149",
+  "34269",
+  "35565",
+  "35977",
+  "37210",
+  "38908",
+  "42902",
+  "42926",
+  "44709",
+  "45760",
+  "46688",
+  "50787",
+  "50963",
+  "51032",
+  "51536"
+ ],
+ "topic_counts": {
+  "train": {
+   "其他": 61,
+   "房产": 32,
+   "消费": 7,
+   "劳动": 42,
+   "债权债务": 40,
+   "侵权": 21,
+   "婚姻家庭继承": 13
+  },
+  "holdout": {
+   "债权债务": 11,
+   "婚姻家庭继承": 6,
+   "其他": 11,
+   "劳动": 13,
+   "房产": 9,
+   "消费": 4,
+   "侵权": 6
+  }
+ }
+}

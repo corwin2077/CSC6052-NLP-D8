@@ -1,0 +1,40 @@
+# Experiment conditions: they may differ ONLY in the keys listed in `varies` (checked by tests).
+varies = ["reward.kind"]
+
+[conditions.holistic]           # baseline A: judge's 1-10 score, normalised
+"reward.kind" = "holistic"
+
+[conditions.rubric]             # change B: auto-rubric labels, explicit aggregate
+"reward.kind" = "rubric"
+
+# Operational profiles: applied identically to every condition.
+[profiles.smoke]                # R3: real model + real TRL + fake judge + placeholder rubrics, 20 steps
+"reward.judge" = "fake"
+"data.train" = "runs/rl/data/train_placeholder.jsonl"
+"grpo.max_steps" = 20
+"grpo.save_steps" = 10
+
+[profiles.smoke_real]           # R6 step 1: real judge, auto rubrics, 20 steps
+"grpo.max_steps" = 20
+"grpo.save_steps" = 10
+
+[profiles.pilot]                # fallback 2: 1 seed, 100 steps
+"grpo.max_steps" = 100
+
+[profiles.small]                # fallback 1a: Qwen3-0.6B full-param
+"policy.model" = "Qwen/Qwen3-0.6B"
+"policy.min_free_gpu_gb" = 30
+
+[profiles.lora]                 # fallback 1b: 1.7B with LoRA
+"lora.enabled" = true
+"grpo.learning_rate" = 1e-5
+"policy.min_free_gpu_gb" = 35
+
+[profiles.4b_lora]              # if 1.7B is too weak: Qwen3-4B + LoRA, one run per GPU
+"policy.model" = "Qwen/Qwen3-4B"
+"lora.enabled" = true
+"grpo.learning_rate" = 1e-5
+"policy.min_free_gpu_gb" = 50
+
+[profiles.vllm]                 # faster rollouts, only in an env that has vLLM (see RL.md)
+"grpo.use_vllm" = true

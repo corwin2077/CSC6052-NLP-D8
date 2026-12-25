@@ -1,0 +1,55 @@
+# D8 phase-1 config. Copy to configs/<domain>.toml and fill in. API keys come from env vars only.
+
+[project]
+domain = "FILL ME: e.g. clinical consultation in cardiology"
+seed = 0
+run_dir = "runs/phase1"        # outputs (gitignored); promote final numbers to results/
+data_dir = "data"              # prompts.jsonl, rubrics_hand.csv
+results_dir = "results"
+cache = true                   # cache every model call under run_dir/cache (reproducible reruns)
+
+# ---- endpoints: any OpenAI-compatible /v1/chat/completions ----
+[backends.router]
+type = "openai"
+base_url = "https://openrouter.ai/api/v1"
+api_key_env = "OPENROUTER_API_KEY"
+
+[backends.local]              # e.g. `vllm serve Qwen/Qwen3-8B` on one A100
+type = "openai"
+base_url = "http://localhost:8000/v1"
+api_key_env = ""
+
+# ---- 4 responders (2 API, 2 open; spread in strength) ----
+[responders]
+resp_api_a = { backend = "router", model = "FILL-ME" }
+resp_api_b = { backend = "router", model = "FILL-ME" }
+resp_open_a = { backend = "router", model = "FILL-ME" }
+resp_open_b = { backend = "router", model = "FILL-ME" }
+
+[generation]
+temperature = 0.7
+max_tokens = 1500
+
+# ---- judges compared against experts ----
+[judges]
+api_strong = { backend = "router", model = "FILL-ME" }
+small_open = { backend = "local", model = "Qwen/Qwen3-8B" }   # the would-be phase-2 reward model
+
+[rubric_generation]
+generator = "api_strong"       # alias from [judges]
+k = 8
+
+# ---- AI panel: 3 models from 3 vendors, none from the small_open family ----
+[panel]
+panel_a = { backend = "router", model = "FILL-ME" }
+panel_b = { backend = "router", model = "FILL-ME" }
+panel_c = { backend = "router", model = "FILL-ME" }
+
+[annotation]
+experts = ["expert_1", "expert_2"]
+duplicate_rate = 0.05
+
+[analysis]
+n_boot = 1000
+panel_kappa_threshold = 0.6          # gate G2 (see AI标注探索方案.md §3.4)
+panel_vs_expert_ceiling_ratio = 0.8

@@ -1,0 +1,191 @@
+# D8 phase 2: GRPO with a rubric reward vs a holistic reward. Settings SHARED by every condition.
+# Conditions (conditions.toml) may change only the keys listed there in `varies` (invariant 1).
+# Relative paths are relative to the D8 project dir. runs/ is gitignored (question text never enters git).
+
+[project]
+name = "d8-rl"
+seed = 0
+run_root = "runs/rl"
+cache_dir = "runs/rl/cache"
+ledger = "runs/rl/ledger.jsonl"
+results_dir = "runs/rl/results"   # text-free tables (eval export, rubric audit); `rl.py pack` zips them for the Mac
+bf16_checkpoints = true           # store checkpoints in bf16 (eval only; ~3.4 GB each instead of 6.8 GB)
+
+[data]
+train = "runs/rl/data/train_auto.jsonl"           # rubric_source = auto (M5); built by `d8.rl.data build`
+eval = "runs/rl/data/holdout_lexrubric.jsonl"     # fallback eval set; switch to test_hand.jsonl when C delivers
+max_prompt_tokens = 1024                          # prompts longer than this (after chat template) are dropped
+
+[policy]                                          # M7
+model = "Qwen/Qwen3-1.7B"
+revision = ""                                     # pin the commit hash after the first download
+system_prompt = true                              # templates.POLICY_SYSTEM as the system turn
+enable_thinking = false                           # Qwen3 chat template: empty <think></think>, answer directly
+min_free_gpu_gb = 60                              # refuse to start below this much free GPU memory (estimate)
+
+[lora]                                            # only for the LoRA fallback profile
+enabled = false
+r = 32
+alpha = 64
+dropout = 0.0
+target_modules = "all-linear"
+
+# Passed to trl.GRPOConfig as is; keys the installed TRL does not know are reported and skipped.
+# D23: 8 prompts x 8 completions = 64 per step, T = 1.0, 1024 tokens, lr 1e-6 full-param, beta 0,
+# DAPO asymmetric clipping 0.2 / 0.28, 200 steps, checkpoint every 25 steps.
+[grpo]
+max_steps = 200
+num_generations = 8
+per_device_train_batch_size = 8
+gradient_accumulation_steps = 8
+max_completion_length = 1024
+temperature = 1.0
+top_p = 1.0
+learning_rate = 1e-6
+lr_scheduler_type = "constant"
+weight_decay = 0.0
+max_grad_norm = 1.0
+beta = 0.0
+loss_type = "dapo"
+epsilon = 0.2
+epsilon_high = 0.28
+scale_rewards = "group"
+mask_truncated_completions = false
+num_iterations = 1
+bf16 = true
+gradient_checkpointing = true
+logging_steps = 1
+save_strategy = "steps"
+save_steps = 25
+save_only_model = true
+report_to = "none"
+log_completions = false
+use_vllm = false                  # transformers generation (no vLLM dependency); profile `vllm` switches it on
+vllm_mode = "colocate"
+vllm_gpu_memory_utilization = 0.3
+vllm_max_model_length = 2560
+vllm_enable_sleep_mode = false
+max_prompt_length = 1024           # older TRL truncates prompts at 512 by default; 1.x ignores this key
+dataloader_num_workers = 0
+
+[queue]                           # `rl.py queue`: smoke gates and resource checks (training signals only, never held-out)
+smoke_steps = 10                  # real-judge smoke length per condition
+parse_success_min = 0.95          # judge replies parsed
+reward_mean_min = 0.03            # below: the policy is too weak for this judge (-> 4b_lora decision)
+reward_mean_max = 0.97            # above: the reward is saturated, nothing to learn
+zero_std_max = 0.75               # share of prompts whose 8 answers all got the same reward
+max_hours = 14.0                  # projected wall time of one 200-step run
+free_disk_gb = 160                # 4 runs x 8 bf16 checkpoints + finals ~ 140 GB
+gpu_busy_mib = 4096               # a GPU using more than this is treated as taken by someone else
+min_train_questions = 200         # training questions left after the auto-rubric step (216 since plan B)
+
+[reward]
+kind = "rubric"                 # set by the condition: holistic | rubric
+judge = "train_judge"           # alias in [judges]
+domain = "Chinese legal consultation"
+partial_credit = 0.5            # value of a "partial" label in the reward (D13 secondary coding)
+max_retries = 3                 # re-ask after an unparseable reply; still failing -> reward None
+max_concurrency = 64            # simultaneous judge calls (one generation batch = 64 completions)
+temperature = 0.0
+max_tokens_rubric = 2048
+max_tokens_holistic = 256
+cache = true
+store_completions = true        # telemetry keeps completion text (needed for top-reward inspection, R7)
+strip_think = true
+
+# ---- Models (all via the DeepSeek official API, no relay). Decision 2026-12-14: every role uses DeepSeek V4.1 Flash
+# ---- (no V4 Pro). Thinking mode is ON by default for DeepSeek V4.x; it is switched off for every role except M9.
+# train_judge = eval_judge = M6: Flash, thinking off (fast, cheap; the reward).
+# quality_judge = M9: Flash WITH thinking. M9 must judge differently from the reward it checks; with one model
+#   available, the difference is the verification strength (reasoning before the verdict), like the weak vs strong
+#   verifier contrast in 2605.12474. Same weights as M6 -> stated as a limitation in the report.
+# rubric_writer = M5 and strong_answerer: Flash, thinking off. The 255 training rubrics written on 12/13 came from
+#   V4 Pro (before this decision); they are kept; rubrics/auto.jsonl records the writer of each (field "model").
+[judges.train_judge]
+backend = "deepseek"
+model = "deepseek-flash"
+extra_body = { thinking = { type = "disabled" } }
+[judges.eval_judge]
+backend = "deepseek"
+model = "deepseek-flash"
+extra_body = { thinking = { type = "disabled" } }
+[judges.quality_judge]
+backend = "deepseek"
+model = "deepseek-flash"
+extra_body = { thinking = { type = "enabled" } }
+max_tokens = 16384                # reasoning tokens count towards the output budget
+[judges.rubric_writer]
+backend = "deepseek"
+model = "deepseek-flash"
+extra_body = { thinking = { type = "disabled" } }
+[judges.strong_answerer]
+backend = "deepseek"
+model = "deepseek-flash"
+extra_body = { thinking = { type = "disabled" } }
+[judges.fake]
+backend = "fake"
+model = "fake-rule-judge"
+
+[backends.deepseek]
+type = "openai"
+base_url = "https://api.deepseek.com"
+api_key_env = "DEEPSEEK_API_KEY"   # env.sh reads it from /ai/data/nlp/D8/.deepseek_key (mode 600); never in git
+timeout_s = 180
+http_retries = 4
+[backends.fake]
+type = "fake"
+latency_s = 0.0
+fail_rate = 0.0
+
+# USD per 1M tokens (cost estimates in telemetry and the ledger): DeepSeek official off-peak prices,
+# api-docs.deepseek.com/quick_start/pricing read 2026-12-12. Peak (Mon-Fri UTC 01-04 and 06-10) is 2x.
+[pricing.peak]                  # d8/rl/offpeak.py: when the prices above are doubled (UTC; Monday = 0). Beijing = UTC+8,
+weekdays = [0, 1, 2, 3, 4]      # i.e. 09:00-12:00 and 14:00-18:00 Beijing on weekdays. Check the pricing page if it changes.
+windows_utc = ["01:00-04:00", "06:00-10:00"]
+multiplier = 2.0
+[prices.train_judge]
+input_per_m = 0.15
+cached_input_per_m = 0.003
+output_per_m = 0.60
+[prices.eval_judge]
+input_per_m = 0.15
+cached_input_per_m = 0.003
+output_per_m = 0.60
+[prices.quality_judge]
+input_per_m = 0.15
+cached_input_per_m = 0.003
+output_per_m = 0.60
+[prices.rubric_writer]
+input_per_m = 0.15
+cached_input_per_m = 0.003
+output_per_m = 0.60
+[prices.strong_answerer]
+input_per_m = 0.15
+cached_input_per_m = 0.003
+output_per_m = 0.60
+
+[rubrics]                       # R5: contrastive auto rubrics for the training questions (d8/rl/rubrics.py)
+strong = "strong_answerer"      # better answer: DeepSeek V4 Pro
+weak_model = "policy"           # worse answer: the policy's own base model (M8), sampled locally
+writer = "rubric_writer"        # M5
+min_items = 6
+max_items = 10
+max_tokens_answer = 1500
+max_tokens_rubric = 2500
+dimensions = ["accuracy", "completeness", "context_awareness", "communication", "instruction_following"]
+
+[eval]                          # R7 (d8/rl/evaluate.py). Two tiers to keep the API bill small (decision 2026-12-16)
+steps = [100, 200]              # checkpoints evaluated besides the base model (step 0); --steps all = every checkpoint
+samples_per_prompt = 4          # curve tier: answers per question, M6 rubric score at every evaluated step
+m9_samples = 1                  # quality tier: M9 holistic + pairwise on the first answer, base and last step only
+per_window = 32                 # exploitation: training completions re-judged per 25-step window
+exploit_windows = "ends"        # first, middle and last window ("all" = every window)
+offpeak_only = true             # API commands wait for DeepSeek off-peak prices ([pricing.peak]); --allow-peak skips
+sampler = "auto"                # vllm if installed, else transformers.generate
+hf_batch_prompts = 20           # transformers sampler: prompts per generate call (x samples_per_prompt sequences)
+temperature = 0.7
+max_new_tokens = 1536           # longer than training (1024) so evaluated answers are complete (RL_HANDOFF section 3)
+rubric_judge = "eval_judge"     # M6 + the EVALUATION rubric (hand / LexRubric expert), never the training rubric
+holistic_judge = "quality_judge"   # M9, no rubric
+pairwise_judge = "quality_judge"   # M9, checkpoint vs base model, both orders
+reference_judge = "quality_judge"  # M9 re-judges training completions on the training rubric (exploitation rate)

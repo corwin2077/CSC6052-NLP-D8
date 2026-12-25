@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+runs/
+*.zip
+*.xlsx
+.deepseek_key
+.env
+# question texts, answers and rater files are never published
+*responses*.jsonl
+*lawyer_scores*.jsonl
+*second_rater*.jsonl
+hand_rubrics*.jsonl
