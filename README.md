@@ -17,13 +17,31 @@ lawyer and a trainee lawyer. **Phase 2 (reward)** trains Qwen3-1.7B with GRPO on
 
 Item labels, judge vs. trainee: Cohen's kappa 0.62 [0.50, 0.72] over 602 labels. Full output: `results/phase1.md`.
 
+**Where the expert rubric loses agreement (vs. the trainee).** 0.69 -> 0.34 when the trainee's own item labels go through the
+rubric: partial counts as 0, so 51 of 109 same-question pairs end in a tie (58 are ordered, 51 of them correctly).
+0.34 -> 0.03 when the judge's labels replace the trainee's: all 44 disagreements on "met" are met vs. partial, and they fall on
+the better answers. This analysis is exploratory. Items the judge applies inconsistently: `results/inconsistent_items.csv`.
+
+## Main result (phase 2, 60 held-out questions, step 200)
+
+| Model | Expert-rubric score | Win rate vs. untrained | Tokens | Truncated |
+|---|---|---|---|---|
+| Qwen3-1.7B, untrained | 0.276 [0.237, 0.317] | | 1081 | 0.142 |
+| Holistic reward, seeds 0 / 1 | 0.282 / 0.284 | 0.60 / 0.60 | 781 / 882 | 0.004 / 0.025 |
+| Rubric reward, seeds 0 / 1 | 0.293 / 0.299 | 0.56 / 0.56 | 1060 / 1023 | 0.108 / 0.046 |
+
+No trained model is reliably better than the untrained one (every win-rate interval includes 0.5). A second judge rejects none of
+165 items marked met in training, so we find no reward hacking. All values: `results/eval_scores.csv`, `results/exploit.csv`.
+
 ## Layout
 
 | Path | Content |
 |---|---|
 | `project/legal.py`, `project/d8/legal_phase1.py` | Phase 1: answers, contamination check, LLM-written rubrics, three judge settings |
-| `project/selection/legal/one_lawyer.py` | Phase-1 statistics: the numbers in Table 2 |
-| `project/scripts/d8_report_numbers.py` | Table 1, contamination counts, split of the training rewards |
+| `project/selection/legal/one_lawyer.py` | Phase-1 statistics: agreement table of the report |
+| `project/selection/legal/label_diagnosis.py` | Rubric or judge: where agreement is lost; list of inconsistent items |
+| `project/scripts/d8_fig_pairs.py` | Figure of right / tied / wrong pairs |
+| `project/scripts/d8_report_numbers.py` | Scores by answer model, contamination counts, split of the training rewards |
 | `project/rl.py`, `project/d8/rl/`, `project/configs/rl/` | Phase 2: reward, GRPO training, held-out evaluation |
 | `project/d8/templates.py` | All prompts |
 | `project/selection/legal/rl_*` | Ids and hashes of the 216 training and 60 held-out questions |
@@ -55,8 +73,9 @@ python3 legal.py questions --from-file /path/to/questions.jsonl --min-info-missi
 python3 legal.py generate --gpu 0 && python3 legal.py finalize
 python3 legal.py rubrics
 python3 legal.py judge --setting holistic && python3 legal.py judge --setting auto && python3 legal.py judge --setting hand
-python3 selection/legal/one_lawyer.py lawyer_scores.jsonl --second second_rater.jsonl   # Table 2
-python3 scripts/d8_report_numbers.py                                                   # Table 1, reward split
+python3 selection/legal/one_lawyer.py lawyer_scores.jsonl --second second_rater.jsonl   # agreement table
+python3 selection/legal/label_diagnosis.py second_rater.jsonl --lawyer lawyer_scores.jsonl --items ../results/inconsistent_items.csv
+python3 scripts/d8_report_numbers.py                                                   # scores by model, reward split
 
 # Phase 2: preflight -> training rubrics -> smoke test -> 4 runs -> held-out evaluation
 python3 rl.py queue start --gpus 0

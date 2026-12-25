@@ -27,3 +27,5 @@ human label was received. The working copy, kept in Chinese in the authors' priv
 | Only the trainee's item labels match the rubric items | Item kappa is judge vs. trainee; H3 is not tested |
 | L01 excluded from the overall-score comparison (the lawyer's sheet held example scores filled in by an AI assistant); one answer excluded because its text was cut | 95 answers, 24 questions |
 | A medical set was prepared but never scored by doctors | No medical result |
+| `label_diagnosis.py` (rubric or judge, random-error simulation) was designed after the first results were seen | Exploratory; it explains H1 and does not change its outcome |
+| No lay (classmate) baseline, decided on 15 December before any score arrived | Judging legal answers takes legal training; the human reference is a lawyer and a trainee lawyer |

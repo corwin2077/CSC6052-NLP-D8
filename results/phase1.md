@@ -46,3 +46,22 @@ Contamination check on the 25 questions: 21 pass, 3 review (L03, L11, L14), 1 fa
 | Rubric, part from met items | 0.120 -> 0.132 | 0.119 -> 0.135 |
 | Rubric, part from partial items | 0.225 -> 0.235 | 0.223 -> 0.246 |
 | Rubric, part from negative items | -0.148 -> -0.147 | -0.149 -> -0.124 |
+
+## Output of `label_diagnosis.py` (exploratory)
+
+```
+[n] 95 answers, 24 questions
+[score] judge holistic: rho 0.69 [0.55, 0.80]; within question 0.64 [0.46, 0.79]; pairs right/tied/wrong 70/30/9
+[score] judge labels, partial=0: rho 0.03 [-0.23, 0.31]; within question 0.35 [0.13, 0.54]; pairs right/tied/wrong 31/69/9
+[score] human labels, partial=0: rho 0.34 [0.09, 0.58]; within question 0.50 [0.31, 0.66]; pairs right/tied/wrong 51/51/7
+[score] judge labels, partial=0.5: rho 0.20 [-0.08, 0.48]; within question 0.49 [0.30, 0.65]; pairs right/tied/wrong 65/25/19
+[score] human labels, partial=0.5: rho 0.49 [0.27, 0.69]; within question 0.61 [0.45, 0.75]; pairs right/tied/wrong 77/17/15
+[paired] rho(judge holistic) - rho(human labels, partial=0): 0.35 [0.16, 0.56]
+[paired] rho(human labels, partial=0) - rho(judge labels, partial=0): 0.31 [0.10, 0.53]
+[paired] rho(human labels, partial=0.5) - rho(human labels, partial=0): 0.15 [-0.02, 0.34]
+[paired] rho(human labels, partial=0.5) - rho(judge labels, partial=0.5): 0.29 [0.11, 0.47]
+[zero] human-label score is 0 for 45/95 answers; with at least one partial: 45; questions with only zeros: 7
+[labels] 574 labels, judge minus human in steps (met 2, partial 1, other 0): {-1: 86, 0: 456, 1: 32}
+[boundary] judge withholds met: 27 (mean human score 5.56); both met: 42 (4.64); judge adds met: 17 (4.12); all answers 4.34
+[random errors] same number of met/partial flips at random: rho 0.26 [0.11, 0.40]; real judge 0.03; share of simulations at or below it 0.0020
+```
