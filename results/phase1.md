@@ -65,3 +65,12 @@ Contamination check on the 25 questions: 21 pass, 3 review (L03, L11, L14), 1 fa
 [boundary] judge withholds met: 27 (mean human score 5.56); both met: 42 (4.64); judge adds met: 17 (4.12); all answers 4.34
 [random errors] same number of met/partial flips at random: rho 0.26 [0.11, 0.40]; real judge 0.03; share of simulations at or below it 0.0020
 ```
+
+## Question source (spearman vs. the trainee, 95 answers)
+
+| Questions | Judge, holistic | Expert rubric, trainee's labels | Expert rubric, judge's labels |
+|---|---|---|---|
+| All (24) | 0.69 | 0.34 | 0.03 |
+| New, written by lawyer C (10) | 0.56 | 0.35 | 0.07 |
+| From LexRubric (14) | 0.75 | 0.35 | 0.06 |
+| Contamination check passed (21) | 0.68 | 0.23 | -0.13 |

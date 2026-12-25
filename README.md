@@ -1,8 +1,8 @@
-# Rubrics as Rulers and Rewards: Checking an LLM Judge Before Training on It
+# Rubric-Based Evaluation: Write Rubrics, Measure Judge Agreement, Then Use Them as Rewards
 
 Final project, CSC6052 Natural Language Processing (Fall 2026, CUHK-Shenzhen), Project D8.
 
-We use one LLM judge twice on Chinese legal consultation. **Phase 1 (ruler)** compares its scores on 100 answers with a
+We use one LLM judge twice on Chinese legal consultation. **Phase 1 (agreement)** compares its scores on 100 answers with a
 lawyer and a trainee lawyer. **Phase 2 (reward)** trains Qwen3-1.7B with GRPO on the same judge, once with a single
 1-10 score and once with a rubric score.
 
