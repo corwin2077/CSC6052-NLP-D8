@@ -14,7 +14,7 @@ import argparse, itertools, json, math, os, random, re, sys
 
 ap = argparse.ArgumentParser()
 ap.add_argument("scores")
-ap.add_argument("--phase1", default=os.path.join(os.environ.get("D8_RUNS", "/ai/data/nlp/D8/runs"), "legal", "phase1"))
+ap.add_argument("--phase1", default=os.path.join(os.environ.get("D8_RUNS", "runs"), "legal", "phase1"))
 ap.add_argument("--second", default="")
 ap.add_argument("--boot", type=int, default=10000)
 a = ap.parse_args()
@@ -82,8 +82,8 @@ for s in ("auto", "hand"):
                 v = [{"met": 1, "partial": part}.get(l, 0) for l in r["labels"]]
                 out[r["rid"]] = max(0, min(1, sum(i * j for i, j in zip(w, v)) / sum(i for i in w if i > 0)))
         score[name] = out
-        if len(out) < 100:
-            print(f"[note] {name}: {len(out)}/100 answers have usable labels")
+        if len(out) < len(resp):
+            print(f"[note] {name}: {len(out)}/{len(resp)} answers have usable labels")
 score["answer length"] = {r["rid"]: len(r["text"]) for r in resp}
 score = {k: v for k, v in score.items() if v}
 rids = [r for r in law if all(r in v for v in score.values())]
@@ -154,7 +154,7 @@ if a.second:
     for k, f in names.items():
         print(f"| {k} vs second | rho {row(f, q2):.3f} {ci([row(f, x) for x in bb])} |")
     if os.path.exists(P("judge_hand.jsonl")) and os.path.exists(P("hand_rubrics.jsonl")):
-        Z = {"做到": "met", "部分": "partial", "没做到": "not_met"}
+        Z = {"做到": "met", "部分": "partial", "没做到": "not_met", "met": "met", "partial": "partial", "not_met": "not_met"}
         rub, cells = {r["qid"]: r["rubric"] for r in rd(P("hand_rubrics.jsonl"))}, []
         for r in rd(P("judge_hand.jsonl")):
             if r["rid"] in m and r.get("labels") and len(r["labels"]) == len(m[r["rid"]]["labels"]):

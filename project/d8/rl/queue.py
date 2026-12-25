@@ -1,5 +1,5 @@
 """Phase 2 as ONE unattended queue on the GPU node. Run from the D8 project dir with the D8 environment
-(`source /ai/data/nlp/D8/env.sh` first, so the API key and paths are set).
+(set DEEPSEEK_API_KEY and D8_RUNS first).
 
     $PY rl.py queue start [--gpus 0,1,2,3] [--profile 4b_lora] [--from train] [--set grpo.save_steps=50]
                                                                                 # detaches; refuses a second queue
@@ -229,7 +229,7 @@ class Queue:
         cfg = _cfg(profile=self.profile)
         key_env = cfg["backends"][cfg["judges"]["train_judge"]["backend"]].get("api_key_env", "")
         if key_env and not os.environ.get(key_env):
-            problems.append(f"{key_env} is not set: write /ai/data/nlp/D8/.deepseek_key, then source env.sh")
+            problems.append(f"{key_env} is not set: export it before starting the queue")
         for path in ("runs/rl/data/train_placeholder.jsonl", cfg["data"]["eval"]):
             if not os.path.exists(project_path(cfg, path)):
                 problems.append(f"missing {project_path(cfg, path)}: run `$PY rl.py data build ...` first")

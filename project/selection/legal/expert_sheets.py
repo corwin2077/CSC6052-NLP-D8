@@ -15,7 +15,7 @@ before scoring holistically); `--sheets items` writes sheets 2-3 later. Every sh
 (domain, expert, sheet), differently for A and B. Experts see no model names, no rubric source, no points or
 dimensions (they judge met / partial / not met / NA only). The key file (which row is which model) stays with us.
 
-C's rubric format is the same in both domains (needed to compare dimensions across domains, H4): 6-10 items per
+C's rubric format is the same in both domains : 6-10 items per
 question, points +1..+5 or -1..-5, at least one +5, one of five dimensions, at least three dimensions per question.
 """
 from __future__ import annotations

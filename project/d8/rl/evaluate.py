@@ -537,7 +537,7 @@ def cmd_export(cfg, a) -> int:
             w = csv.DictWriter(f, fieldnames=list(ex_rows[0]))
             w.writeheader()
             w.writerows(ex_rows)
-    # exploitation by rubric dimension (training rubric), per run and window: the poster's highlight figure
+    # exploitation by rubric dimension (training rubric), per run and window
     dim_rows = []
     for f in sorted(glob.glob(os.path.join(edir, "exploit", "*.jsonl"))):
         acc = collections.defaultdict(lambda: [0, 0, 0])

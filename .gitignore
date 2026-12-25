@@ -12,3 +12,4 @@ runs/
 *lawyer_scores*.jsonl
 *second_rater*.jsonl
 hand_rubrics*.jsonl
+figures/

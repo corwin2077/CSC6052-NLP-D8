@@ -1,4 +1,4 @@
-"""Text-free result zip for the Mac: /ai/data/nlp/D8/outbox/d8rl-results.zip (+ .sha256). Run from the D8 project dir.
+"""Text-free result zip: $D8/outbox/d8rl-results.zip (+ .sha256). Run from the D8 project dir.
 
     $PY rl.py pack            # the queue also calls this after the smoke, after training and at the end
 

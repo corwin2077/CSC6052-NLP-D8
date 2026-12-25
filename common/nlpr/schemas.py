@@ -21,7 +21,7 @@ CRITERION_TYPES = (
     "other",
 )
 
-JUDGMENT_CONFIGS = ("holistic", "rubric_hand", "rubric_auto", "panel", "expert")
+JUDGMENT_CONFIGS = ("holistic", "rubric_hand", "rubric_auto", "expert")
 
 
 @dataclass
@@ -56,7 +56,7 @@ class Criterion:
 class Judgment:
     """One verdict. Holistic verdicts have criterion_id=None and a score; criterion verdicts have a label."""
     response_id: str
-    judge: str                     # judge alias, e.g. "api_strong", "panel_a", "expert_1"
+    judge: str                     # judge alias, e.g. "api_strong", "expert_1"
     config: str                    # one of JUDGMENT_CONFIGS
     criterion_id: Optional[str] = None
     label: Optional[bool] = None   # criterion satisfied?  None = cannot judge

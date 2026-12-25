@@ -1,7 +1,5 @@
-# D8 phase 2 (GRPO) on the A100 server: driver 550 / CUDA 12.4, Python 3.11, env at /ai/data/nlp/D8/env.
-# torch / transformers / accelerate / datasets / peft are exactly the versions A3 ran on this server
-# (a tested server environment); trl 1.20.0 is added on top and was tested
-# with them (tiny Qwen3, CPU, 2 GRPO steps + evaluation). No vLLM: generation uses transformers, which needs
+# Phase 2 (GRPO): one A100 80 GB, driver 550 / CUDA 12.4, Python 3.11. These are the versions of the reported runs.
+# No vLLM: generation uses transformers, which needs
 # no CUDA-version-specific wheel. The CPU parts (configs, data, reward, tests) need only the standard library.
 torch==2.6.0
 transformers==5.24.1

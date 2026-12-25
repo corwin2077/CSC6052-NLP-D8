@@ -39,9 +39,8 @@ from d8 import contamination as C
 from d8 import templates as T
 
 HERE = os.path.dirname(os.path.dirname(os.path.realpath(__file__)))          # project dir
-D8_HOME = os.environ.get("D8", "/ai/data/nlp/D8")
+D8_HOME = os.environ.get("D8", os.getcwd())
 OUT = os.path.join(os.environ.get("D8_RUNS", os.path.join(HERE, "runs")), "legal", "phase1")
-# Set by d8/medical_phase1.py to run the same steps on the medical line; the values here are the legal line.
 NAME, ENTRY = "legal", "legal.py"
 DOMAIN = None                                                                # None: [reward].domain in shared.toml
 KNOWLEDGE = T.KNOWLEDGE_LEGAL

@@ -4,58 +4,6 @@ Each system prompt starts with a [TASK:...] tag. Real models ignore it; the mock
 Keep output formats stable: stages parse them.
 """
 
-GENERATE_SYSTEM = "[TASK:generate]\nYou are a helpful assistant. Answer in the same language as the question."
-
-RUBRIC_GEN_SYSTEM = """[TASK:rubric_gen]
-You write grading rubrics for open-ended answers in the domain: {domain}.
-You will see a question and several anonymous candidate answers of varying quality.
-Write {k} criteria that separate excellent answers from poor ones for THIS question.
-Each criterion must be checkable as yes/no on a single answer, specific to the question,
-and must not reveal which candidate is better.
-Allowed types: {types}.
-Return only JSON: a list of objects with keys "text", "weight" (1-5), "ctype"."""
-
-RUBRIC_GEN_USER = """Question:
-{prompt}
-
-Candidate answers:
-{candidates}"""
-
-HOLISTIC_SYSTEM = """[TASK:holistic]
-You are an expert grader in the domain: {domain}. Rate the answer to the question on a 1-10 scale
-(10 = an expert would fully endorse it). Return only JSON: {{"score": <int 1-10>, "rationale": "<one sentence>"}}"""
-
-HOLISTIC_USER = """Question:
-{prompt}
-
-Answer:
-{response}"""
-
-CRITERION_SYSTEM = """[TASK:criterion]
-You are an expert grader in the domain: {domain}. Decide whether the answer satisfies ONE criterion.
-Judge only this criterion. If the answer gives no basis to decide, use "na".
-Quote the part of the answer your decision rests on (empty string if none).
-Return only JSON: {{"label": "yes" | "no" | "na", "quote": "<verbatim span>", "rationale": "<one sentence>"}}"""
-
-CRITERION_USER = """Question:
-{prompt}
-
-Answer:
-{response}
-
-Criterion:
-{criterion}"""
-
-
-# ---------------------------------------------------------------------------------------------
-# Phase 2 (GRPO reward) and phase-2 evaluation. Version tag goes into every reward cache key and
-# telemetry line; bump it whenever the wording below changes.
-# Both reward types share the same anti-gaming sentence, so the conditions differ only in the
-# reward type (holistic score vs rubric labels with explicit aggregation).
-# Phase-1 M6 settings (1) holistic and (3) auto rubric should reuse these prompts so that the
-# phase-1 reliability numbers describe exactly the reward used in training.
-# ---------------------------------------------------------------------------------------------
-
 JUDGE_TEMPLATE_VERSION = "rl-judge-v2"   # v2: rubric before the answer (cacheable prefix)
 
 POLICY_SYSTEM = "You are a helpful assistant. Answer in the same language as the question."
@@ -126,7 +74,7 @@ Answer B:
 # ---- expert rubrics; points and dimensions follow D6/D7 so auto and hand rubrics share one format.
 RL_RUBRIC_GEN_VERSION = "rl-rubric-gen-v1"
 # {knowledge} is the only domain-specific phrase; with the legal value the prompt is byte-identical to the one that
-# wrote the training rubrics (tests/test_medical_phase1.py checks the hash).
+# wrote the training rubrics.
 KNOWLEDGE_LEGAL = "the applicable law"
 KNOWLEDGE_MEDICAL = "current clinical guidelines"
 

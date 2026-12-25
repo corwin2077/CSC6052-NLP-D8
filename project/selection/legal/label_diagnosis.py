@@ -5,14 +5,14 @@
                            [--items items.csv] [--boot 10000]
 
 Uses the rater whose item labels match the expert rubric. Same answers as Table 1 of the report when --lawyer is given.
-Exploratory (PREREG D-15): these analyses were chosen after the first results were seen.
+Exploratory: these analyses were chosen after the first results were seen.
 Intervals: cluster bootstrap over questions, seed 20261216.
 """
 import argparse, collections, csv, itertools, json, os, random, re, statistics as st
 
 ap = argparse.ArgumentParser()
 ap.add_argument("labels")
-ap.add_argument("--phase1", default=os.path.join(os.environ.get("D8_RUNS", "/ai/data/nlp/D8/runs"), "legal", "phase1"))
+ap.add_argument("--phase1", default=os.path.join(os.environ.get("D8_RUNS", "runs"), "legal", "phase1"))
 ap.add_argument("--lawyer", default="")
 ap.add_argument("--items", default="")
 ap.add_argument("--boot", type=int, default=10000)

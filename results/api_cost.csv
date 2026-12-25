@@ -1,0 +1,14 @@
+group,part,calls,prompt_tokens,cached_tokens,completion_tokens,usd_offpeak,usd_billed,usd_at_peak,peak_share
+eval,eval_eval_judge_rubric,2164,5324852,2765952,2086765,1.6442,3.2884,3.2884,1.0
+eval,eval_quality_judge_holistic,300,439991,94720,396887,0.2902,0.5804,0.5804,1.0
+eval,exploit_quality_judge_rubric,192,363037,59264,659863,0.4417,0.8833,0.8833,1.0
+holistic-s0,train_train_judge_holistic,12743,15906786,4214648,1100733,2.427,2.427,0.0,0.0
+holistic-s1,train_train_judge_holistic,12678,15499805,4723072,1103083,2.2926,2.2926,0.0,0.0
+holistic-s1.prev-1215-211539,train_train_judge_holistic,11265,14391439,3914240,980471,2.1717,2.4518,0.5602,0.228
+rubric-s0,train_train_judge_rubric,12749,23619672,10254464,6351219,5.8463,5.8463,0.0,0.0
+rubric-s1,train_train_judge_rubric,12825,23753492,11066880,6387565,5.7688,5.7688,0.0,0.0
+smoke-rubric-s0,train_fake_rubric,61,99458,0,15446,0.0,0.0,0.0,0.0
+smoke-rubric-s0.prev-1214-184409,train_fake_rubric,128,208766,0,32751,0.0,0.0,0.0,0.0
+smoke-rubric-s0.prev-1214-190106,train_fake_rubric,128,222573,0,32612,0.0,0.0,0.0,0.0
+smoke_real-holistic-s0,train_train_judge_holistic,641,864764,99840,56410,0.1489,0.1489,0.0,0.0
+smoke_real-rubric-s0,train_train_judge_rubric,641,1199516,100736,317450,0.3556,0.3556,0.0,0.0

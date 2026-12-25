@@ -129,7 +129,7 @@ model = "fake-rule-judge"
 [backends.deepseek]
 type = "openai"
 base_url = "https://api.deepseek.com"
-api_key_env = "DEEPSEEK_API_KEY"   # env.sh reads it from /ai/data/nlp/D8/.deepseek_key (mode 600); never in git
+api_key_env = "DEEPSEEK_API_KEY"   # read from the environment; never in git
 timeout_s = 180
 http_retries = 4
 [backends.fake]

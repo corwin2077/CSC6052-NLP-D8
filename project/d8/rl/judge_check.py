@@ -78,7 +78,7 @@ def main(argv=None) -> int:
     cfg = load_config("rubric", overrides=a.set)
     key_env = cfg["backends"][cfg["judges"]["train_judge"]["backend"]].get("api_key_env", "")
     if key_env and not os.environ.get(key_env):
-        print(f"[FAIL] {key_env} is not set (source /ai/data/nlp/D8/env.sh after writing the key file)")
+        print(f"[FAIL] {key_env} is not set (export it before running)")
         return 1
     ev_path = project_path(cfg, cfg["data"]["eval"])
     sample = read_samples(ev_path, EVAL_SOURCES)[0] if os.path.exists(ev_path) else None

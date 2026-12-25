@@ -11,7 +11,7 @@ F9b rubric runs: the reward split into met / partial / negative items, points-we
 """
 import glob, json, os, statistics as st
 
-RUNS = os.environ.get("D8_RUNS", "/ai/data/nlp/D8/runs")
+RUNS = os.environ.get("D8_RUNS", "runs")
 rd = lambda f: [json.loads(x) for x in open(f, encoding="utf-8") if x.strip()]   # noqa: E731
 mean = lambda v: st.mean(v) if v else float("nan")                               # noqa: E731
 
