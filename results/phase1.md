@@ -23,6 +23,18 @@ expert - LLM-written -0.129 [-0.37, 0.10].
 | Completeness | 177 | 0.501 [0.15, 0.75] |
 | Context awareness | 166 | 0.538 [0.26, 0.78] |
 
+## Where the expert rubric loses agreement (trainee's own item labels, no judge involved)
+
+| Score | vs. trainee's overall score | Within a question |
+|---|---|---|
+| Expert rubric, trainee's labels, partial = 0 | 0.34 [0.09, 0.58] | 0.50 [0.30, 0.66] |
+| Expert rubric, trainee's labels, partial = 0.5 | 0.49 [0.27, 0.69] | 0.61 [0.44, 0.75] |
+| Expert rubric, judge's labels, partial = 0 | 0.03 [-0.24, 0.31] | |
+| Judge, holistic | 0.69 [0.56, 0.80] | |
+
+47% of answers score exactly 0 with partial = 0. Items longer than the median (54 characters) are labelled partial in 53% of
+cases, shorter ones in 38% (difference 0.15 [0.06, 0.24]).
+
 Contamination check on the 25 questions: 21 pass, 3 review (L03, L11, L14), 1 fail (L01).
 
 | Reward per training answer, first 20 -> last 20 steps | Seed 0 | Seed 1 |

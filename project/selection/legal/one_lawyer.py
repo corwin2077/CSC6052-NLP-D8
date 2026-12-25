@@ -161,6 +161,32 @@ if a.second:
                 for it, x, y in zip(rub[r["qid"]], r["labels"], m[r["rid"]]["labels"]):
                     cells.append((r["qid"], it["dimension"], x == "met", Z.get(y) == "met", x == "not_met", Z.get(y) == "not_met"))
 
+        # The second rater's own item labels, summed by the same rubric: no judge involved (rubric + aggregation loss).
+        def own(rid, part):
+            it = rub[info[rid]["qid"]]
+            v = {"met": 1, "partial": part}
+            return sum(x["points"] * v.get(Z.get(y), 0) for x, y in zip(it, m[rid]["labels"])) / sum(x["points"] for x in it if x["points"] > 0)
+
+        def centred(f, rs):
+            g = {}
+            for r in set(rs):
+                g.setdefault(info[r]["qid"], []).append(f(r))
+            return [f(r) - sum(g[info[r]["qid"]]) / len(g[info[r]["qid"]]) for r in rs]
+        for part in (0, .5):
+            f = lambda r, p=part: own(r, p)                                                    # noqa: E731
+            for who, ref in (("second", sec), ("first", law)):
+                rs = lambda x: [r for q in x for r in b2[q]]                                    # noqa: E731
+                al = lambda x: spearman([f(r) for r in rs(x)], [ref[r] for r in rs(x)])           # noqa: E731
+                wi = lambda x: spearman(centred(f, rs(x)), centred(ref.get, rs(x)))               # noqa: E731
+                print(f"[own labels, partial = {part}] vs {who}: rho {al(q2):.3f} {ci([al(x) for x in bb])}, "
+                      f"within question {wi(q2):.3f} {ci([wi(x) for x in bb[:2000]])}")
+        print(f"[own labels, partial = 0] share of answers scoring 0: {sum(own(r, 0) == 0 for r in both) / len(both):.2f}")
+        cut = sorted(len(x["criterion"]) for v in rub.values() for x in v)
+        cut = (cut[(len(cut) - 1) // 2] + cut[len(cut) // 2]) / 2
+        for name, test in (("short", lambda n: n <= cut), ("long", lambda n: n > cut)):
+            z = [Z.get(y) for r in m for x, y in zip(rub[info[r]["qid"]], m[r]["labels"]) if test(len(x["criterion"]))]
+            print(f"[item length] {name} items (median {cut:.0f} characters): n = {len(z)}, partial {z.count('partial') / len(z):.2f}, met {z.count('met') / len(z):.2f}")
+
         def kappa(c, i=2, j=3):
             n = len(c)
             if not n:
