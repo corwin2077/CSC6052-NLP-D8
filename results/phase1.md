@@ -74,3 +74,16 @@ Contamination check on the 25 questions: 21 pass, 3 review (L03, L11, L14), 1 fa
 | New, written by lawyer C (10) | 0.56 | 0.35 | 0.07 |
 | From LexRubric (14) | 0.75 | 0.35 | 0.06 |
 | Contamination check passed (21) | 0.68 | 0.23 | -0.13 |
+
+## Reasoning judge (`rejudge.py`, one run; reading fixed before the run)
+
+| Setting | Off: lawyer | Off: trainee | On: lawyer | On: trainee |
+|---|---|---|---|---|
+| Holistic | 0.13 | 0.69 | 0.14 [-0.11, 0.36] | 0.71 [0.57, 0.80] |
+| LLM-written rubric | 0.29 | 0.37 | 0.18 [-0.04, 0.40] | 0.30 [0.04, 0.52] |
+| Expert rubric | 0.16 | 0.03 | 0.11 [-0.06, 0.27] | 0.03 [-0.27, 0.34] |
+| Expert rubric, partial = 0.5 | 0.33 | 0.20 | 0.31 [0.17, 0.42] | 0.25 [-0.03, 0.52] |
+
+With reasoning on: same label as the trainee 83% of 574 (off: 79%), kappa on "met" 0.59 of 602 (off: 0.62), met never against
+not met, 36 "met" withheld and 6 added (off: 27 and 17). Same number of flips at random: rho 0.24 [0.08, 0.39].
+

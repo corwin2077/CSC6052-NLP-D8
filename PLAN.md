@@ -29,3 +29,4 @@ human label was received. The working copy, kept in Chinese in the authors' priv
 | A medical set was prepared but never scored by doctors | No medical result |
 | `label_diagnosis.py` (rubric or judge, random-error simulation) was designed after the first results were seen | Exploratory; it explains H1 and does not change its outcome |
 | No lay (classmate) baseline, decided on 15 December before any score arrived | Judging legal answers takes legal training; the human reference is a lawyer and a trainee lawyer |
+| Phase 1 repeated with the judge's reasoning switched on | Reading fixed before the run: if the expert-rubric correlation with the trainee moves from 0.03 towards 0.34, the loss is specific to the non-reasoning judge. It stayed at 0.03 |

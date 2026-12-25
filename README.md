@@ -53,6 +53,8 @@ Expert rubrics do not reliably help, for two reasons of similar size (explorator
 - **Judge, 0.34 to 0.03.** Judge and trainee never put "met" against "not met". All 44 disagreements on "met" are met against
   partial, and they fall on the better answers. Items applied inconsistently: `results/inconsistent_items.csv`.
 
+The result is the same when the judge reasons before it answers: 0.03 [-0.27, 0.34] with the expert rubric, 0.71 with the single score.
+
 **Phase 2** (60 held-out questions, step 200)
 
 | Model | Expert-rubric score | Win rate vs. untrained | Tokens | Truncated |
@@ -71,6 +73,7 @@ training, so we find no reward hacking.
 | Table 1, agreement | `project/selection/legal/one_lawyer.py` | experts' data |
 | Section 5.2, where agreement is lost; list of inconsistent items | `project/selection/legal/label_diagnosis.py` | experts' data |
 | Figure 2, right / tied / wrong pairs | `project/scripts/d8_fig_pairs.py` | - |
+| Appendix, reasoning judge | `project/selection/legal/rejudge.py` | experts' data, API |
 | Table 2, training metrics; Figure 3 | `reproduce.py`, from `results/train_curves.csv` | - |
 | Table 3, held-out check | `reproduce.py`, from `results/eval_scores.csv`, `results/exploit.csv` | - |
 | Judge scores by answer model; split of the rubric reward | `project/scripts/d8_report_numbers.py` | full run |
